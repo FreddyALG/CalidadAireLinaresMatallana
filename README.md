@@ -123,9 +123,6 @@ com.linares.calidadaire
 Carpeta `docs/`: `diagrama-clases.drawio` y `diagrama-componentes.drawio`.
 Se abren en draw.io (escritorio) o en https://app.diagrams.net; para el `.png`: `Archivo > Exportar como > PNG`.
 
-## Enviar el proyecto a otro PC
-- **Solo para correrlo:** enviar `target\CalidadAire-0.0.1-SNAPSHOT.jar` (≈ 29 MB, ya trae los datos). En el otro PC basta **Java 21**: `java -jar CalidadAire-0.0.1-SNAPSHOT.jar`.
-- **Código fuente:** comprimir la carpeta **sin** `target\` (se regenera). En el otro PC: Java 21 + internet la primera vez y `.\mvnw.cmd spring-boot:run`.
 
 ## 8. Fuentes
 - IDEAM – Calidad del Aire en Colombia (Promedio Anual): https://www.datos.gov.co/d/kekd-7v7h
