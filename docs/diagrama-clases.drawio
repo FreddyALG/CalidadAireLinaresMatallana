@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Diagrama de clases" id="d1296332086">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1850" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pkgCtrl" value="controller" style="shape=folder;fontStyle=1;tabWidth=120;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=8;spacingTop=22;fontSize=13;fillColor=#F5F5F5;strokeColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="680" height="324" as="geometry" />
+        </mxCell>
+        <mxCell id="pkgSvc" value="service" style="shape=folder;fontStyle=1;tabWidth=120;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=8;spacingTop=22;fontSize=13;fillColor=#F5F5F5;strokeColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="404" width="680" height="339" as="geometry" />
+        </mxCell>
+        <mxCell id="pkgRepo" value="repository" style="shape=folder;fontStyle=1;tabWidth=120;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=8;spacingTop=22;fontSize=13;fillColor=#F5F5F5;strokeColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="990" width="680" height="264" as="geometry" />
+        </mxCell>
+        <mxCell id="pkgCfg" value="config" style="shape=folder;fontStyle=1;tabWidth=120;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=8;spacingTop=22;fontSize=13;fillColor=#F5F5F5;strokeColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="20" width="320" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="pkgModel" value="model" style="shape=folder;fontStyle=1;tabWidth=120;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=8;spacingTop=22;fontSize=13;fillColor=#F5F5F5;strokeColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="20" width="640" height="1513" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" value="«RestController»&lt;br&gt;CalidadAireController" style="swimlane;fontStyle=1;align=center;startSize=44;collapsible=0;html=1;whiteSpace=wrap;fillColor=#DAE8FC;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="640" height="244" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrla" value="-servicio: CalidadAireService&lt;br&gt;-integrantes: String" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="ctrl">
+          <mxGeometry y="44" width="640" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrlm" value="+CalidadAireController(servicio: CalidadAireService, integrantes: String)&lt;br&gt;+autores(): ResponseEntity&amp;lt;String&amp;gt;&lt;br&gt;+normas(): ResponseEntity&amp;lt;List&amp;lt;Norma&amp;gt;&amp;gt;&lt;br&gt;+mediciones(variable: String, anio: Integer, departamento: String, municipio: String, limite: int): ResponseEntity&amp;lt;List&amp;lt;Medicion&amp;gt;&amp;gt;&lt;br&gt;+concentracion(contaminante: String, anio: int): ResponseEntity&amp;lt;ResumenConcentracion&amp;gt;&lt;br&gt;+excedencias(contaminante: String, anio: int): ResponseEntity&amp;lt;ResumenExcedencias&amp;gt;&lt;br&gt;+tendencia(contaminante: String, departamento: String, municipio: String): ResponseEntity&amp;lt;List&amp;lt;TendenciaAnual&amp;gt;&amp;gt;&lt;br&gt;+resumen(anio: int): ResponseEntity&amp;lt;List&amp;lt;ResumenContaminante&amp;gt;&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="ctrl">
+          <mxGeometry y="84" width="640" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="svc" value="«Service»&lt;br&gt;CalidadAireService" style="swimlane;fontStyle=1;align=center;startSize=44;collapsible=0;html=1;whiteSpace=wrap;fillColor=#D5E8D4;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="444" width="640" height="259" as="geometry" />
+        </mxCell>
+        <mxCell id="svca" value="-REPRESENTATIVIDAD_MINIMA: double = 75.0&lt;br&gt;-NORMAS: List&amp;lt;Norma&amp;gt;&lt;br&gt;-DATOS_ANUALES: Map&amp;lt;String,Integer&amp;gt;&lt;br&gt;-NORMA_CORTA: Map&amp;lt;String,Integer&amp;gt;&lt;br&gt;-repositorio: MedicionRepository" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="svc">
+          <mxGeometry y="44" width="640" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="svcm" value="+CalidadAireService(repositorio: MedicionRepository)&lt;br&gt;+obtenerNormas(): List&amp;lt;Norma&amp;gt;&lt;br&gt;+buscarMediciones(variable: String, anio: Integer, departamento: String, municipio: String, limite: int): List&amp;lt;Medicion&amp;gt;&lt;br&gt;+analizarConcentracion(contaminante: String, anio: int): ResumenConcentracion&lt;br&gt;+analizarExcedencias(contaminante: String, anio: int): ResumenExcedencias&lt;br&gt;+analizarTendencia(contaminante: String, departamento: String, municipio: String): List&amp;lt;TendenciaAnual&amp;gt;&lt;br&gt;+resumenAnual(anio: int): List&amp;lt;ResumenContaminante&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="svc">
+          <mxGeometry y="129" width="640" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" value="«Repository»&lt;br&gt;MedicionRepository" style="swimlane;fontStyle=1;align=center;startSize=44;collapsible=0;html=1;whiteSpace=wrap;fillColor=#FFF2CC;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1030" width="640" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="repoa" value="-log: Logger&lt;br&gt;-mediciones: List&amp;lt;Medicion&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="repo">
+          <mxGeometry y="44" width="640" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="repom" value="+MedicionRepository(archivo: String)&lt;br&gt;+findAll(): List&amp;lt;Medicion&amp;gt;&lt;br&gt;-texto(campos: List&amp;lt;String&amp;gt;, col: Map&amp;lt;String,Integer&amp;gt;, nombre: String): String&lt;br&gt;-separarCampos(linea: String): List&amp;lt;String&amp;gt;&lt;br&gt;-aDouble(s: String): Double&lt;br&gt;-aEntero(s: String): Integer" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="repo">
+          <mxGeometry y="84" width="640" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cfg" value="«Configuration»&lt;br&gt;OpenApiConfig" style="swimlane;fontStyle=1;align=center;startSize=44;collapsible=0;html=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="60" width="280" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="cfga" value="(sin atributos)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="cfg">
+          <mxGeometry y="44" width="280" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="cfgm" value="+openAPI(integrantes: String): OpenAPI" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="cfg">
+          <mxGeometry y="69" width="280" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="norma" value="«record»&lt;br&gt;Norma" style="swimlane;fontStyle=1;align=center;startSize=44;collapsible=0;html=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="780" y="60" width="280" height="129" as="geometry" />
+        </mxCell>
+        <mxCell id="normaa" value="contaminante: String&lt;br&gt;tiempoExposicion: String&lt;br&gt;horas: int&lt;br&gt;limite: double&lt;br&gt;meta2030: Double" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="norma">
+          <mxGeometry y="44" width="280" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="resConc" value="«record»&lt;br&gt;ResumenConcentracion" style="swimlane;fontStyle=1;align=center;startSize=44;collapsible=0;html=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="780" y="230" width="280" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="resConca" value="contaminante: String&lt;br&gt;anio: int&lt;br&gt;normaAnual: double&lt;br&gt;meta2030: double&lt;br&gt;estacionesEvaluadas: int&lt;br&gt;estacionesCumplen: int&lt;br&gt;porcentajeCumplimiento: double&lt;br&gt;estaciones: List&amp;lt;ConcentracionEstacion&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="resConc">
+          <mxGeometry y="44" width="280" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="concEst" value="«record»&lt;br&gt;ConcentracionEstacion" style="swimlane;fontStyle=1;align=center;startSize=44;collapsible=0;html=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="230" width="280" height="189" as="geometry" />
+        </mxCell>
+        <mxCell id="concEsta" value="estacion: String&lt;br&gt;autoridadAmbiental: String&lt;br&gt;municipio: String&lt;br&gt;departamento: String&lt;br&gt;tipoEstacion: String&lt;br&gt;promedio: double&lt;br&gt;representatividadTemporal: double&lt;br&gt;cumpleNorma: boolean&lt;br&gt;cumpleMeta2030: boolean" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="concEst">
+          <mxGeometry y="44" width="280" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="resExc" value="«record»&lt;br&gt;ResumenExcedencias" style="swimlane;fontStyle=1;align=center;startSize=44;collapsible=0;html=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="780" y="470" width="280" height="189" as="geometry" />
+        </mxCell>
+        <mxCell id="resExca" value="contaminante: String&lt;br&gt;anio: int&lt;br&gt;tiempoExposicion: String&lt;br&gt;limite: double&lt;br&gt;estacionesEvaluadas: int&lt;br&gt;estacionesConExcedencias: int&lt;br&gt;totalExcedencias: int&lt;br&gt;porcentajeEstacionesConExcedencias: double&lt;br&gt;estaciones: List&amp;lt;ExcedenciaEstacion&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="resExc">
+          <mxGeometry y="44" width="280" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="excEst" value="«record»&lt;br&gt;ExcedenciaEstacion" style="swimlane;fontStyle=1;align=center;startSize=44;collapsible=0;html=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="470" width="280" height="189" as="geometry" />
+        </mxCell>
+        <mxCell id="excEsta" value="estacion: String&lt;br&gt;autoridadAmbiental: String&lt;br&gt;municipio: String&lt;br&gt;departamento: String&lt;br&gt;excedencias: int&lt;br&gt;porcentajeExcedencias: Double&lt;br&gt;diasExcedencias: Integer&lt;br&gt;maximo: Double&lt;br&gt;representatividadTemporal: double" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="excEst">
+          <mxGeometry y="44" width="280" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="tend" value="«record»&lt;br&gt;TendenciaAnual" style="swimlane;fontStyle=1;align=center;startSize=44;collapsible=0;html=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="780" y="720" width="280" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="tenda" value="anio: int&lt;br&gt;estacionesEvaluadas: int&lt;br&gt;promedioEstaciones: double&lt;br&gt;maximoEstacion: double&lt;br&gt;estacionesCumplen: int&lt;br&gt;porcentajeCumplimiento: double" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="tend">
+          <mxGeometry y="44" width="280" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="resCont" value="«record»&lt;br&gt;ResumenContaminante" style="swimlane;fontStyle=1;align=center;startSize=44;collapsible=0;html=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="780" y="900" width="280" height="129" as="geometry" />
+        </mxCell>
+        <mxCell id="resConta" value="contaminante: String&lt;br&gt;normaEvaluada: String&lt;br&gt;estacionesEvaluadas: int&lt;br&gt;estacionesCumplen: int&lt;br&gt;porcentajeCumplimiento: double" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="resCont">
+          <mxGeometry y="44" width="280" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="med" value="Medicion" style="swimlane;fontStyle=1;align=center;startSize=28;collapsible=0;html=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="780" y="1100" width="280" height="393" as="geometry" />
+        </mxCell>
+        <mxCell id="meda" value="-idEstacion: String&lt;br&gt;-autoridadAmbiental: String&lt;br&gt;-estacion: String&lt;br&gt;-variable: String&lt;br&gt;-unidades: String&lt;br&gt;-departamento: String&lt;br&gt;-municipio: String&lt;br&gt;-tipoEstacion: String&lt;br&gt;-latitud: Double&lt;br&gt;-longitud: Double&lt;br&gt;-promedio: Double&lt;br&gt;-representatividadTemporal: Double&lt;br&gt;-porcentajeExcedencias: Double&lt;br&gt;-mediana: Double&lt;br&gt;-percentil98: Double&lt;br&gt;-maximo: Double&lt;br&gt;-minimo: Double&lt;br&gt;-numeroDatos: Integer&lt;br&gt;-excedencias: Integer&lt;br&gt;-diasExcedencias: Integer&lt;br&gt;-tiempoExposicionHoras: int&lt;br&gt;-anio: int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="med">
+          <mxGeometry y="28" width="280" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="medm" value="+ getters y setters" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#000000;fontSize=11;" vertex="1" parent="med">
+          <mxGeometry y="368" width="280" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="servicio" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=open;endFill=0;" edge="1" parent="1" source="ctrl" target="svc">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="repositorio" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;endArrow=open;endFill=0;" edge="1" parent="1" source="svc" target="repo">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endFill=0;exitX=1;exitY=0.435;exitDx=0;exitDy=0;entryX=0;entryY=0.025;entryDx=0;entryDy=0;" edge="1" parent="1" source="repo" target="med">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e3_l1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="e3">
+          <mxGeometry x="-0.7" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3_l2" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="e3">
+          <mxGeometry x="0.6" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1;exitY=0.12;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;" edge="1" parent="1" source="svc" target="norma">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="475" />
+              <mxPoint x="710" y="124" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d0_l3" value="NORMAS 1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="d0">
+          <mxGeometry x="0.55" relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d1" value="«crea»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1;exitY=0.297;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="svc" target="resConc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="521" />
+              <mxPoint x="720" y="317" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d2" value="«crea»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1;exitY=0.479;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="svc" target="resExc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="746" y="568" />
+              <mxPoint x="746" y="564" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d3" value="«crea»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1;exitY=0.656;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="svc" target="tend">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="738" y="614" />
+              <mxPoint x="738" y="792" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d4" value="«crea»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1;exitY=0.838;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="svc" target="resCont">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="661" />
+              <mxPoint x="730" y="964" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=1;exitY=0.402;exitDx=0;exitDy=0;entryX=0;entryY=0.37;entryDx=0;entryDy=0;" edge="1" parent="1" source="resConc" target="concEst">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="c1_l4" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="c1">
+          <mxGeometry x="0.6" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;exitX=1;exitY=0.476;exitDx=0;exitDy=0;entryX=0;entryY=0.476;entryDx=0;entryDy=0;" edge="1" parent="1" source="resExc" target="excEst">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="c2_l5" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;" vertex="1" connectable="0" parent="c2">
+          <mxGeometry x="0.6" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
